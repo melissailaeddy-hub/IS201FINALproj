@@ -1,0 +1,87 @@
+body{
+
+background-color: #c3e2f9;
+font-family: 'Segoe UI', Arial, sans-serif;
+color: #2c3e50;
+
+.nav {
+background-color: #1e3a5f;
+padding: 18px;
+text-align: center;
+}
+
+.nav a {
+color: white;
+text-decoration: none;
+font-weight: 600;
+font-size: 18px;
+}
+.nav a {
+color: #b9ddff;
+}
+
+.header {
+background: linear-gradient(to right, #dcefff, #f5f9fc);
+text-align: center;
+padding: 60px 20px;
+border-bottom: 4px solid #7ab8ff;
+}
+.header h1 {
+color: #1e3a5f;
+font-size: 3rem;
+margin-bottom: 10px;
+}
+.header p {
+color: #5b6b7a;
+font-size: 1.2rem;
+}
+
+.content,
+.tableau-section {
+background-color: white;
+max-width: 1000px;
+margin: 30px auto;
+padding: 30px;
+border-radius: 12px;
+
+}
+
+h2 {
+color: #2b6cb0;
+border-bottom: 2px solid #dcefff;
+padding-bottom: 8px;
+}
+/* Images */
+img {
+display: block;
+margin: 25px auto;
+max-width: 100%;
+border-radius: 12px;
+
+}
+
+ol, ul {
+margin-left: 25px;
+}
+
+a {
+color: #2b6cb0;
+}
+a {
+color: #174a86;
+}
+/* Footer Anchor */
+.tableau-section a {
+font-weight: bold;
+}
+.image-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.image-container img {
+    max-width: 400px;
+    height: auto;
+}
+}

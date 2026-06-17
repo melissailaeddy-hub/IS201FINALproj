@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>FIFA World Cup Penalty Shootout</title>
+
+
+<style>
+
+body {
+
+    background: linear-gradient(#0057b8, #001f3f);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px;
+
+}
+
+
+.container {
+
+    max-width: 850px;
+    margin: auto;
+
+}
+
+
+h1 {
+
+    font-size: 45px;
+
+}
+
+
+
+.scoreboard {
+
+    background: black;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 25px;
+
+}
+
+
+
+.field {
+
+    height: 400px;
+    width: 800px;
+
+    margin: 30px auto;
+
+    background: #159947;
+
+    border: 5px solid white;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+
+/* Goal */
+
+.goal {
+
+    position:absolute;
+
+    top:40px;
+
+    left:250px;
+
+    width:300px;
+
+    height:150px;
+
+    border:8px solid white;
+
+}
+
+
+
+/* Goalie */
+
+.goalie {
+
+    position:absolute;
+
+    top:70px;
+
+    left:365px;
+
+    font-size:70px;
+
+    transition:.6s;
+
+}
+
+
+
+/* Ball */
+
+.ball {
+
+    position:absolute;
+
+    bottom:25px;
+
+    left:375px;
+
+    font-size:45px;
+
+    transition:.8s;
+
+}
+
+
+
+button {
+
+    background:#ffd700;
+
+    border:none;
+
+    padding:15px 25px;
+
+    margin:10px;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover {
+
+    transform:scale(1.1);
+
+}
+
+
+
+#message {
+
+    font-size:28px;
+
+}
+
+
+
+/* Confetti */
+
+.confetti {
+
+    position:fixed;
+
+    font-size:30px;
+
+    animation:fall 2s linear;
+
+}
+
+
+
+@keyframes fall {
+
+from {
+
+    top:0;
+
+}
+
+
+to {
+
+    top:700px;
+
+    opacity:0;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+
+🏆 FIFA World Cup Final Penalty ⚽
+
+</h1>
+
+
+<p>
+
+First to 5 goals wins the World Cup!
+
+</p>
+
+
+
+<div class="scoreboard">
+
+
+Player:
+
+<span id="playerScore">0</span>
+
+
+&nbsp;&nbsp;
+
+
+Keeper:
+
+<span id="keeperScore">0</span>
+
+
+</div>
+
+
+
+
+
+<div class="field">
+
+
+<div class="goal">
+
+</div>
+
+
+
+<div class="goalie" id="goalie">
+
+🧤
+
+</div>
+
+
+
+<div class="ball" id="ball">
+
+⚽
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<h2>
+
+Choose where to shoot:
+
+</h2>
+
+
+
+<button onclick="shoot('left')">
+
+⬅ Left
+
+</button>
+
+
+
+<button onclick="shoot('center')">
+
+⬆ Center
+
+</button>
+
+
+
+<button onclick="shoot('right')">
+
+➡ Right
+
+</button>
+
+
+
+
+
+<p id="message">
+
+The stadium is silent...
+
+</p>
+
+
+
+
+<button onclick="restart()">
+
+Restart Match
+
+</button>
+
+
+
+<br><br>
+
+
+
+<a href="scratch.html" style="color:white;">
+
+⬅ Back to World Cup Page
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let playerScore = 0;
+
+let keeperScore = 0;
+
+let gameOver = false;
+
+
+
+function shoot(direction){
+
+
+if(gameOver){
+
+return;
+
+}
+
+
+
+let goalie = document.getElementById("goalie");
+
+let ball = document.getElementById("ball");
+
+
+
+let choices = ["left","center","right"];
+
+
+let goalieChoice = choices[Math.floor(Math.random()*3)];
+
+
+
+
+// goalie movement
+
+
+if(goalieChoice == "left"){
+
+goalie.style.left="250px";
+
+}
+
+
+if(goalieChoice == "center"){
+
+goalie.style.left="365px";
+
+}
+
+
+if(goalieChoice == "right"){
+
+goalie.style.left="480px";
+
+}
+
+
+
+
+// ball movement
+
+
+if(direction=="left"){
+
+ball.style.left="270px";
+
+}
+
+
+if(direction=="center"){
+
+ball.style.left="375px";
+
+}
+
+
+if(direction=="right"){
+
+ball.style.left="480px";
+
+}
+
+
+
+ball.style.bottom="180px";
+
+
+
+
+
+
+setTimeout(function(){
+
+
+
+if(direction != goalieChoice){
+
+
+playerScore++;
+
+
+document.getElementById("message").innerHTML =
+
+"⚽ GOAL!!! The crowd goes wild! 🎉";
+
+
+confetti();
+
+
+
+}
+
+else{
+
+
+keeperScore++;
+
+
+document.getElementById("message").innerHTML =
+
+"🧤 SAVED!!! Incredible reaction!";
+
+
+}
+
+
+
+
+document.getElementById("playerScore").innerHTML = playerScore;
+
+
+document.getElementById("keeperScore").innerHTML = keeperScore;
+
+
+
+
+
+// winner check
+
+
+if(playerScore == 5){
+
+
+document.getElementById("message").innerHTML =
+
+"🏆 YOU WIN THE WORLD CUP!!!";
+
+
+gameOver=true;
+
+
+confetti();
+
+
+}
+
+
+
+if(keeperScore == 5){
+
+
+document.getElementById("message").innerHTML =
+
+"😢 THE GOALKEEPER WINS!";
+
+
+gameOver=true;
+
+
+}
+
+
+
+reset();
+
+
+
+},900);
+
+
+
+}
+
+
+
+
+
+function reset(){
+
+
+let ball=document.getElementById("ball");
+
+let goalie=document.getElementById("goalie");
+
+
+
+ball.style.left="375px";
+
+ball.style.bottom="25px";
+
+
+goalie.style.left="365px";
+
+
+}
+
+
+
+
+
+function restart(){
+
+
+playerScore=0;
+
+keeperScore=0;
+
+gameOver=false;
+
+
+document.getElementById("playerScore").innerHTML=0;
+
+
+document.getElementById("keeperScore").innerHTML=0;
+
+
+document.getElementById("message").innerHTML=
+
+"The stadium is silent...";
+
+
+reset();
+
+
+}
+
+
+
+
+
+
+function confetti(){
+
+
+for(let i=0;i<100;i++){
+
+
+let piece=document.createElement("div");
+
+
+piece.className="confetti";
+
+
+piece.innerHTML="🎉";
+
+
+piece.style.left=Math.random()*window.innerWidth+"px";
+
+
+document.body.appendChild(piece);
+
+
+
+setTimeout(function(){
+
+piece.remove();
+
+},2000);
+
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+
+</html>
